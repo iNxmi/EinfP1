@@ -1,6 +1,7 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include"generate_list.h"
+#include "generate_list.h"
+
+#include <stdio.h>
+#include <stdlib.h>
 
 #define NUMBER_OF_MOVIES 250
 #define LINE_LENGTH 256
@@ -25,20 +26,23 @@ char age[NUMBER_OF_MOVIES][AGE_LENGTH] = {0};
 char genre[NUMBER_OF_MOVIES][GENRE_LENGTH] = {0};
 int position[NUMBER_OF_MOVIES] = {0};
 
-void clear_arrays() {
+void clear_arrays(void) {
     for (size_t index_movie = 0; index_movie < NUMBER_OF_MOVIES; index_movie++) {
         year[index_movie] = 0;
         rating[index_movie] = 0.0;
         length[index_movie] = 0;
 
-        for (size_t index = 0; index < TITLE_LENGTH; index++)
+        for (size_t index = 0; index < TITLE_LENGTH; index++) {
             title[index_movie][index] = 0;
+        }
 
-        for (size_t index = 0; index < AGE_LENGTH; index++)
+        for (size_t index = 0; index < AGE_LENGTH; index++) {
             age[index_movie][index] = 0;
+        }
 
-        for (size_t index = 0; index < GENRE_LENGTH; index++)
+        for (size_t index = 0; index < GENRE_LENGTH; index++) {
             genre[index_movie][index] = 0;
+        }
     }
 }
 
@@ -53,8 +57,9 @@ void read_movies(void) {
 
     for (size_t index_movie = 0; index_movie < NUMBER_OF_MOVIES; index_movie++) {
         char line[LINE_LENGTH] = {0};
-        if (fgets(line, LINE_LENGTH, file_pointer) == NULL)
+        if (fgets(line, LINE_LENGTH, file_pointer) == NULL) {
             break;
+        }
 
         int category = TITLE;
 
@@ -68,8 +73,9 @@ void read_movies(void) {
         for (size_t index_character = 0; index_character < LINE_LENGTH; index_character++) {
             const char character = line[index_character];
 
-            if (character == '\n' || character == '\0')
+            if (character == '\n' || character == '\0') {
                 break;
+            }
 
             if (character == ' ') {
                 category++;
@@ -142,24 +148,28 @@ int compare_rating(int index_movie_a, int index_movie_b) {
     const double rating_a = rating[index_movie_a];
     const double rating_b = rating[index_movie_b];
 
-    if (rating_a > rating_b)
+    if (rating_a > rating_b) {
         return -1;
+    }
 
-    if (rating_a < rating_b)
+    if (rating_a < rating_b) {
         return 1;
+    }
 
     return 0;
 }
 
 int compare_length(int index_movie_a, int index_movie_b) {
-    const double length_a = length[index_movie_a];
-    const double length_b = length[index_movie_b];
+    const int length_a = length[index_movie_a];
+    const int length_b = length[index_movie_b];
 
-    if (length_a < length_b)
+    if (length_a < length_b) {
         return -1;
+    }
 
-    if (length_a > length_b)
+    if (length_a > length_b) {
         return 1;
+    }
 
     return 0;
 }
@@ -173,8 +183,9 @@ void sort_movies(int (*compare)(int, int)) {
                 position[minimum]
             );
 
-            if (comparison < 0)
+            if (comparison < 0) {
                 minimum = index_movie;
+            }
         }
 
         if (minimum != iteration) {
@@ -194,14 +205,16 @@ void sort_movies_tie(int (*compare1)(int, int), int (*compare2)(int, int)) {
                 position[minimum]
             );
 
-            if (comparison == 0)
+            if (comparison == 0) {
                 comparison = compare2(
                     position[index_movie],
                     position[minimum]
                 );
+            }
 
-            if (comparison < 0)
+            if (comparison < 0) {
                 minimum = index_movie;
+            }
         }
 
         if (minimum != iteration) {
