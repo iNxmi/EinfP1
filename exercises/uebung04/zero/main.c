@@ -12,7 +12,9 @@ static double coeffs[MAX_DEGREE + 1] = {0}; // Koeffizienten, höchster Grad zue
 // Wertet das Polynom an der Stelle x mit dem Horner-Schema aus.
 double f(double x) {
     double result = coeffs[0];
-    // TODO
+    for (int i = 1; i <= MAX_DEGREE; i++) {
+        result = result * x + coeffs[i];
+    }
     return result;
 }
 
