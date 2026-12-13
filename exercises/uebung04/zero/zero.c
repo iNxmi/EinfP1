@@ -24,7 +24,7 @@ double zero(double (*f)(double), double a, double b) {
 
         double m = (a+b)/2;
 
-        if (f(a) < 0 && f(m) > 0 || (f(a) > 0 && f(m) < 0)) {
+        if ((f(a) < 0 && f(m) > 0) || (f(a) > 0 && f(m) < 0)) {
             b = m;
         }
         else {
