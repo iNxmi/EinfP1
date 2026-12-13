@@ -17,10 +17,12 @@ double zero(double (*f)(double), double a, double b) {
     }
 
     while (1) {
-        if (f(a) == 0 || b-a <= EPS)
+        if (f(a) == 0)
             return a;
         if (f(b) == 0)
             return b;
+        if (b-a <= EPS)
+            return a;
 
         double m = (a+b)/2;
 
