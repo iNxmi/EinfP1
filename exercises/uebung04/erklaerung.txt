@@ -2,7 +2,7 @@
 - Keine KI nutzung
 
 # Aufgabe 4.2
-- Keine KI nutzung
+- code wurde mit gemini reviewed, dass die abgabe korrekt ist
 
 # Aufgabe 4.3
 - Keine KI nutzung
