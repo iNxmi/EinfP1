@@ -7,7 +7,6 @@
 
 #define FELD_WEG   '0'
 #define FELD_WAND  '1'
-#define FELD_START '2'
 
 enum {
     ZELLEN_ABSTAND = 2,
@@ -106,13 +105,12 @@ int main(void) {
 
     char **maze = labyrinth_erstellen(rows, cols);
     if (maze == NULL) {
-        printf("Speicher konnte nicht allokiert werden.\n");
+        printf("Speicher konnte nicht allocatet werden");
         return 1;
     }
 
     dfs_maze(maze, rows, cols, start_x, start_y);
     eingaenge_setzen(maze, rows, cols);
-    maze[start_y][start_x] = FELD_START;
 
     print_maze(maze, rows, cols);
     labyrinth_freigeben(maze, rows);
